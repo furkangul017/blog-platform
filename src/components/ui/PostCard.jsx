@@ -1,10 +1,10 @@
 import { formatDate } from "../../utils/formatDate";
 export default function PostCard({ title, date, id }) {
     return (
-        <div className="p-4 bg-white rounded-xl shadow-md ">
-            <h2>{title}</h2>
-            <p>{formatDate(date)}</p>
-            <button>Devamını Oku</button>
+        <div className="flex flex-col h-full p-4 bg-white rounded-xl shadow-md ">
+            <h2 className="font-semibold text-lg mb-2 line-clamp-2">{title}</h2>
+            <p className="text-sm text-gray-500">{formatDate(date)}</p>
+            <button className="text-blue-600 font-medium hover:text-blue-800 cursor-pointer mt-auto ml-auto">Devamını Oku →</button>
         </div>
     );
 }
