@@ -11,16 +11,18 @@ export default function Home() {
     }
 
     return (
-        <div>
+        <div className=" max-w-6xl mx-auto px-16">
             <h1>Anasayfa</h1>
-            {data.map(post => (
-                <PostCard
-                    key={post.id}
-                    title={post.title}
-                    date={post.date}
-                    id={post.id}
-                />
-            ))}
+            <div className="grid grid-cols-3 gap-6 ">
+                {data.map(post => (
+                    <PostCard
+                        key={post.id}
+                        title={post.title}
+                        date={post.date}
+                        id={post.id}
+                    />
+                ))}
+            </div>
         </div>
     )
 }
