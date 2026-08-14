@@ -6,7 +6,7 @@ export default function PostCard({ title, date, id }) {
             <h2 className="font-semibold text-lg mb-2 line-clamp-2">{title}</h2>
             <div className="flex  justify-between mt-auto border-t-1 border-dashed border-gray-300 pt-2">
                 <p className="text-base text-gray-500">{formatDate(date)}</p>
-                <Link to={`/post/${id}`} className="text-orange-600 text-base font-medium hover:text-orange-800">Devamını Oku →</Link>
+                <Link to={`/post/${id}`} className="text-orange-600 text-base font-medium hover:text-orange-800 hover:scale-105 active:scale-95 transition-all duration-200">Devamını Oku →</Link>
             </div>
         </div>
     );

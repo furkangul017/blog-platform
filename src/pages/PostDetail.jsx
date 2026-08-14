@@ -3,6 +3,7 @@ import { getPostById, getCommentsByPostId } from "../api/postService"
 import useFetch from "../hooks/useFetch"
 import CommentCard from "../components/ui/CommentCard";
 import { getUserById } from "../api/userService";
+import ErrorMessage from "../components/ui/ErrorMessage";
 
 export default function PostDetail() {
     const { id } = useParams();
@@ -27,13 +28,15 @@ export default function PostDetail() {
         )
     }
     if (postError || commentsError) {
-        return <p> Bir hata oluştu.</p>
+        return <ErrorMessage
+            message="Bir hata oluştu."
+        />
     }
     return (
         <div className="max-w-3xl mx-auto px-6 py-8">
             <h1 className="text-2xl font-bold mb-4 p-6">{post.title}</h1>
             {author && <p className="text-sm text-gray-500 mb-4 px-6">
-                Yazar: <Link to={`/user/${author.id}`} className="text-orange-600 hover:text-orange-800">{author.name}</Link>
+                Yazar: <Link to={`/user/${author.id}`} className="text-orange-600 hover:text-orange-800 transition-colors duration-200 ">{author.name}</Link>
             </p>}
             <p className="text-lg text-gray-800 leading-relaxed mb-4 p-6 bg-white rounded-xl">{post.body}</p>
             <div>

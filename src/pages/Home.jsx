@@ -1,13 +1,17 @@
 import useFetch from "../hooks/useFetch";
 import { getAllPosts } from "../api/postService";
 import PostCard from "../components/ui/PostCard";
+import Loading from "../components/ui/Loading";
+import ErrorMessage from "../components/ui/ErrorMessage";
 export default function Home() {
     const { data, error, loading } = useFetch(getAllPosts);
     if (loading) {
-        return <p>Yükleniyor...</p>
+        return <Loading />
     }
     if (error) {
-        return <p>Bir hata oluştu: {error.message}</p>
+        return <ErrorMessage
+            message={error.message}
+        />
     }
 
     return (
