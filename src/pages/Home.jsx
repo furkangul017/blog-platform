@@ -12,8 +12,7 @@ export default function Home() {
 
     return (
         <div className=" max-w-6xl mx-auto px-16">
-            <h1>Anasayfa</h1>
-            <div className="grid grid-cols-3 gap-6 ">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6">
                 {data.map(post => (
                     <PostCard
                         key={post.id}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const useFetch = (fetchFunction) => {
+const useFetch = (fetchFunction, dependencies = []) => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -18,7 +18,7 @@ const useFetch = (fetchFunction) => {
             }
         };
         fetchData();
-    }, []);
+    }, dependencies);
     return { data, loading, error };
 };
 

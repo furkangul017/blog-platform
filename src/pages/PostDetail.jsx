@@ -1,12 +1,17 @@
-import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { getPostById, getCommentsByPostId } from "../api/postService"
 import useFetch from "../hooks/useFetch"
 import CommentCard from "../components/ui/CommentCard";
+import { getUserById } from "../api/userService";
 
 export default function PostDetail() {
     const { id } = useParams();
     const { data: post, error: postError, loading: postLoading } = useFetch(() => getPostById(id));
     const { data: comments, error: commentsError, loading: commentsLoading } = useFetch(() => getCommentsByPostId(id));
+    const { data: author } = useFetch(() => {
+        if (!post) return null;
+        return getUserById(post.userId);
+    }, [post]);
     if (postLoading || commentsLoading) {
         return (
             <div className="max-w-6xl mx-auto px-6 py-8 animate-pulse">
@@ -27,6 +32,9 @@ export default function PostDetail() {
     return (
         <div className="max-w-3xl mx-auto px-6 py-8">
             <h1 className="text-2xl font-bold mb-4 p-6">{post.title}</h1>
+            {author && <p className="text-sm text-gray-500 mb-4 px-6">
+                Yazar: <Link to={`/user/${author.id}`} className="text-orange-600 hover:text-orange-800">{author.name}</Link>
+            </p>}
             <p className="text-lg text-gray-800 leading-relaxed mb-4 p-6 bg-white rounded-xl">{post.body}</p>
             <div>
                 {comments.map(comment => (
